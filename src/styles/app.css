@@ -1,0 +1,22 @@
+/*
+ * App-level styles. Vuetify 4 requires all custom CSS to live in a @layer,
+ * otherwise unlayered rules override Vuetify styles unconditionally.
+ */
+
+@layer bct-app {
+  .v-application {
+    font-family: var(--font-sans);
+  }
+
+  /* Paths, URLs, masks, ports, durations, artifact names (DESIGN.md §3). */
+  .font-mono {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  /* Every changing number (DESIGN.md §3 "Numerals"). */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
