@@ -1,0 +1,80 @@
+/*
+ * bct design tokens — verbatim from DESIGN.md (workspace root).
+ *
+ * DESIGN.md is the single value source; the token list is closed (no
+ * "everything else by default"). Vuetify has no theme font prop, so
+ * --font-sans / --font-mono ride as CSS custom properties on .v-application
+ * (DESIGN.md §5 "Token -> Vuetify 4 mapping").
+ *
+ * REQ-SC-15: fully offline. Zero font files, zero font requests, zero CDN.
+ * Both fonts are the operating system's own UI/mono stacks.
+ */
+
+:root {
+  /* Neutral ramp (DESIGN.md §2) */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-selected: #dbeafe;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-muted: #64748b;
+
+  /* Status pairs — foreground + background, light column (DESIGN.md §2) */
+  --status-ok: #15803d;
+  --status-ok-bg: #dcfce7;
+  --status-warn: #b45309;
+  --status-warn-bg: #fef3c7;
+  --status-danger: #b91c1c;
+  --status-danger-bg: #fee2e2;
+  --status-info: #0369a1;
+  --status-info-bg: #e0f2fe;
+
+  /* Floating-layer tokens (DESIGN.md §2, §4) */
+  --kpi-delta: #64748b;
+  --overlay-scrim: color-mix(in srgb, #0f172a 45%, transparent);
+  --shadow-pop: rgba(15, 23, 42, 0.15);
+  --shadow-pop-strong: rgba(15, 23, 42, 0.2);
+
+  /* Spacing scale (DESIGN.md §5) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+
+  /* Typography stacks (DESIGN.md §3) */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", "DejaVu Sans Mono", Menlo, Consolas,
+    monospace;
+
+  /* Geometry: 4px radius on controls (DESIGN.md §5) */
+  --v-border-radius: 4px;
+}
+
+/* Dark theme — complete second value set (DESIGN.md §2) */
+.v-theme--dark {
+  --bg-canvas: #020617;
+  --bg-surface: #0f172a;
+  --bg-subtle: #1e293b;
+  --bg-selected: #172554;
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+  --text-primary: #e2e8f0;
+  --text-muted: #94a3b8;
+
+  --status-ok: #4ade80;
+  --status-ok-bg: color-mix(in srgb, #4ade80 16%, #0f172a);
+  --status-warn: #fbbf24;
+  --status-warn-bg: color-mix(in srgb, #fbbf24 16%, #0f172a);
+  --status-danger: #f87171;
+  --status-danger-bg: color-mix(in srgb, #f87171 16%, #0f172a);
+  --status-info: #38bdf8;
+  --status-info-bg: color-mix(in srgb, #38bdf8 16%, #0f172a);
+
+  --kpi-delta: #94a3b8;
+  --overlay-scrim: color-mix(in srgb, #020617 65%, transparent);
+  --shadow-pop: rgba(0, 0, 0, 0.5);
+  --shadow-pop-strong: rgba(0, 0, 0, 0.6);
+}

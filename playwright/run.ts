@@ -1,6 +1,6 @@
-import { runWidgets } from './run.util';
-import { join }       from 'node:path';
+import { runWidgets } from "./run.util";
 
-runWidgets('').then(results => {
-
+void runWidgets("").catch((error: Error) => {
+  console.error(error.message);
+  process.exitCode = 1;
 });

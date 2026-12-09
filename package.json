@@ -1,86 +1,102 @@
 {
-  "version": "0.0.21",
   "name": "@tomheten/browser-control-tool",
+  "version": "0.0.21",
+  "keywords": [
+    "browser",
+    "playwright",
+    "report",
+    "tool"
+  ],
+  "license": "MIT",
   "author": {
     "name": "Boris Medoshin",
     "url": "https://github.com/Tomheten"
   },
-  "license": "MIT",
-  "main": "dist/browser-control-tool.cjs.js",
-  "module": "dist/browser-control-tool.esm.js",
-  "exports": {
-    ".": {
-      "import": "./dist/browser-control-tool.esm.js",
-      "require": "./dist/browser-control-tool.cjs.js"
-    }
-  },
-  "bin": {
-    "browser-control-tool": "./bin/cli.js",
-    "bctool": "./bin/cli.js"
-  },
-  "types": "dist/index.d.ts",
   "contributors": [
     {
       "name": "Boris Prokhorov",
       "url": "https://github.com/lixonik"
     }
   ],
+  "bin": {
+    "bctool": "./bin/cli.js",
+    "browser-control-tool": "./bin/cli.js"
+  },
   "files": [
     "bin",
     "dist",
-    "widgets/dist",
+    "src/dist",
     "README.md",
     "LICENSE"
   ],
-  "engines": {
-    "node": ">=24"
+  "main": "dist/browser-control-tool.cjs.js",
+  "module": "dist/browser-control-tool.esm.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/browser-control-tool.esm.js",
+      "require": "./dist/browser-control-tool.cjs.js"
+    }
   },
-  "keywords": [
-    "report",
-    "tool",
-    "browser",
-    "playwright"
-  ],
   "scripts": {
-    "vite": "vite",
-    "vue-tsc": "vue-tsc",
-    "dev": "vite",
-    "dev:ui": "vite --config ./widgets/vite.build-ui.config.ts",
-    "build:lib": "vite build --config ./vite.build-lib.config.ts",
-    "build:ui": "node widgets/build-ui.ts",
-    "vite-node": "vite-node",
-    "run": "vite-node playwright/run.ts",
-    "test": "vitest run",
-    "lint": "eslint . --ext .ts",
-    "format": "prettier --write .",
-    "prepublishOnly": "node scripts/prepublish.mts"
-  },
-  "prettier": {
-    "printWidth": 80,
-    "semi": true,
-    "singleQuote": true,
-    "trailingComma": "es5"
+    "dev": "vp dev --config ./src/vite.dev-ui.config.ts",
+    "build": "vp run build:lib && vp run build:ui",
+    "build:lib": "vp build --config ./vite.build-lib.config.ts",
+    "build:ui": "vp build --config ./src/vite.build-ui.config.ts && node scripts/postbuild-ui.mjs",
+    "preview": "vp preview",
+    "check": "vp check",
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "test": "vp test run",
+    "run": "vp exec tsx playwright/run.ts",
+    "prepublishOnly": "vp run build && node scripts/prepublish.mjs"
   },
   "dependencies": {
     "@playwright/test": "1.64.1",
-    "ionicons": "8.1.0",
+    "feather-icons": "^4.29.2",
+    "pinia": "^4.1.0",
     "playwright": "1.64.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.10",
     "@types/node": "~26.6.5",
+    "@vitejs/plugin-vue": "^6.0.10",
     "@vue/tsconfig": "^0.9.1",
-    "eslint": "^9.39.1",
-    "typescript": "^5.9.0",
-    "vite": "^8.3.4",
-    "vite-node": "^6.0.0",
-    "vite-plugin-checker": "^0.14.5",
-    "vite-plugin-dts": "^5.1.2",
-    "vitest": "^5.0.5",
+    "tsx": "4.23.15",
+    "typescript": "~5.9.3",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "vite-plus": "1.10.0",
     "vue": "^3.5.44",
     "vue-tsc": "^3.3.13",
-    "vuetify": "^4.2.6",
-    "feather-icons": "^4.29.2",
-    "tsx": "4.23.15"
+    "vuetify": "^4.2.6"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": "11.19.1",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "tasks": {
+    "build:lib": {
+      "command": "vp build --config ./vite.build-lib.config.ts",
+      "inputs": [
+        "playwright/**",
+        "vite.build-lib.config.ts",
+        "tsconfig.json"
+      ]
+    },
+    "build:ui": {
+      "command": "vp build --config ./src/vite.build-ui.config.ts && node scripts/postbuild-ui.mjs",
+      "inputs": [
+        "src/**",
+        "tsconfig.json"
+      ]
+    }
   }
 }
