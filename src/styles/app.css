@@ -20,3 +20,308 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/*
+ * Shell geometry and shared patterns — the IA of 2026-12-05
+ * (mockups/screens/_gaps.md) on the library fragment contracts. Vuetify 4
+ * provides behavior; these rules restore the exact geometry (UI-D-0004).
+ */
+
+@layer bct-app {
+  /* Shell grid: fixed 3.25rem strip, 13.5rem rail, fluid main, auto footer. */
+  .shell-grid {
+    display: grid;
+    grid-template-areas: "strip strip" "nav main" "nav foot";
+    grid-template-columns: 13.5rem 1fr;
+    grid-template-rows: 3.25rem 1fr auto;
+    min-height: 100vh;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .shell-strip {
+    grid-area: strip;
+  }
+
+  .shell-nav {
+    grid-area: nav;
+  }
+
+  .shell-main {
+    grid-area: main;
+    min-width: 0;
+    padding: var(--space-md) var(--space-lg);
+    display: grid;
+    align-content: start;
+    gap: var(--space-md);
+  }
+
+  .shell-foot {
+    grid-area: foot;
+  }
+
+  .screen-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .group-label {
+    margin: 0;
+    padding: 0 var(--space-sm);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  /* Buttons — the buttons.html fragment contract on native <button> carriers. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .btn-primary {
+    background: var(--text-primary);
+    border: 1px solid var(--text-primary);
+    color: var(--bg-surface);
+    font-weight: 600;
+  }
+
+  .btn-secondary {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .btn-danger {
+    background: var(--status-danger);
+    border: 1px solid var(--status-danger);
+    color: var(--bg-surface);
+    font-weight: 600;
+  }
+
+  .btn-danger-tonal {
+    background: var(--status-danger-bg);
+    border: 1px solid var(--status-danger);
+    color: var(--status-danger);
+    font-weight: 600;
+  }
+
+  .btn-ghost {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+  }
+
+  .btn-sm {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: 0.75rem;
+  }
+
+  /* Surface cards — action-card / session-block / config-block geometry. */
+  .card-surface {
+    display: grid;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .gap-md {
+    gap: var(--space-md);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  /* Status badge — the status-badges pair geometry. */
+  .badge {
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .badge-ok {
+    background: var(--status-ok-bg);
+    border-color: var(--status-ok);
+    color: var(--status-ok);
+    font-weight: 600;
+  }
+
+  .badge-warn {
+    background: var(--status-warn-bg);
+    border-color: var(--status-warn);
+    color: var(--status-warn);
+    font-weight: 600;
+  }
+
+  .badge-danger {
+    background: var(--status-danger-bg);
+    border-color: var(--status-danger);
+    color: var(--status-danger);
+    font-weight: 600;
+  }
+
+  .badge-info {
+    background: var(--status-info-bg);
+    border-color: var(--status-info);
+    color: var(--status-info);
+    font-weight: 600;
+  }
+
+  /* Inline alert — the inline-alerts full-border tinted surface. */
+  .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--text-primary);
+  }
+
+  .alert-mark {
+    font-weight: 600;
+  }
+
+  .alert-ok {
+    background: var(--status-ok-bg);
+    border: 1px solid var(--status-ok);
+  }
+
+  .alert-ok .alert-mark {
+    color: var(--status-ok);
+  }
+
+  .alert-warn {
+    background: var(--status-warn-bg);
+    border: 1px solid var(--status-warn);
+  }
+
+  .alert-warn .alert-mark {
+    color: var(--status-warn);
+  }
+
+  .alert-danger {
+    background: var(--status-danger-bg);
+    border: 1px solid var(--status-danger);
+  }
+
+  .alert-danger .alert-mark {
+    color: var(--status-danger);
+  }
+
+  .alert-info {
+    background: var(--status-info-bg);
+    border: 1px solid var(--status-info);
+  }
+
+  .alert-info .alert-mark {
+    color: var(--status-info);
+  }
+
+  /* Key-value list — the session card and drawer detail geometry. */
+  .props-dl {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: var(--space-sm) var(--space-md);
+    margin: 0;
+    font-size: 0.8125rem;
+  }
+
+  .props-dl dt {
+    color: var(--text-muted);
+  }
+
+  .props-dl dd {
+    margin: 0;
+  }
+
+  .muted-text {
+    color: var(--text-muted);
+  }
+
+  /* Form fields — the text-field.html contract on VTextField carriers:
+     2rem field, mono values, the REQ-BR-05 error pattern (danger message
+     under the field, aria-invalid on the input). */
+  .field-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .field-helper {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .field-error {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--status-danger);
+  }
+
+  .field-input .v-field {
+    min-height: 2rem;
+  }
+
+  .field-input input {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .field-readonly input {
+    color: var(--text-muted);
+  }
+
+  /* The aria-disabled pattern: visible, announced, click-guarded — the UI is
+     a convenience layer, never the boundary (SEC-14). */
+  .btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .action-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+
+  .page-lede {
+    margin: 0;
+    max-width: 70ch;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+}
