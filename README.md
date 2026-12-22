@@ -1,9 +1,5 @@
-# W.I.P.
+# browser-control-tool
 
-## ONLY Chromium-based while
+This repository is being restructured. Development now happens in the private repository under `draft-ui/`.
 
-# control browser
-
-- It is cli - `npx playwright-control-tool`
-- It use external chromium(It does not install playwright browsers)
--
+Finished functionality will be moved to this repository as separate releases.
